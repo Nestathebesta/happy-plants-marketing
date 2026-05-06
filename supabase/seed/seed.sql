@@ -1,0 +1,73 @@
+-- Seed data: 20+ vegan listings across Austin TX, Chicago IL, Los Angeles CA
+
+insert into public.listings (name, slug, category, description, address, city, state, lat, lng, phone, website, hours, tags, is_verified, certification_level, price_range, image_url, is_featured) values
+
+-- Austin TX - Restaurants
+('Arlo''s', 'arlos-austin', 'restaurant', 'Austin''s beloved vegan burger bar with handcrafted plant-based burgers, loaded fries, and classic comfort food done right. A staple of the Rainey Street scene.', '2000 E 6th St', 'Austin', 'TX', 30.2584, -97.7239, '(512) 551-2600', 'https://www.arlosaustin.com', '{"mon":"11am-10pm","tue":"11am-10pm","wed":"11am-10pm","thu":"11am-11pm","fri":"11am-midnight","sat":"10am-midnight","sun":"10am-10pm"}', ARRAY['burgers','comfort-food','takeout','beer','outdoor-seating'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600', true),
+
+('Counter Culture', 'counter-culture-austin', 'restaurant', 'All-vegan diner serving breakfast all day, hearty grain bowls, and decadent desserts in a cozy East Austin spot.', '2337 E Cesar Chavez St', 'Austin', 'TX', 30.2566, -97.7163, '(512) 524-1544', 'https://www.countercultureaustin.com', '{"mon":"8am-3pm","tue":"8am-3pm","wed":"8am-3pm","thu":"8am-3pm","fri":"8am-3pm","sat":"8am-4pm","sun":"8am-4pm"}', ARRAY['breakfast','brunch','grain-bowls','desserts','gluten-free-options'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600', true),
+
+('Veracruz All Natural', 'veracruz-all-natural-austin', 'restaurant', 'Legendary Austin taco truck with a robust vegan menu including migas tacos, fresh juices, and aguas frescas. Several locations around town.', '1704 E Cesar Chavez St', 'Austin', 'TX', 30.2571, -97.7201, '(512) 981-1760', 'https://www.veracruzallnatural.com', '{"mon":"7am-3pm","tue":"7am-3pm","wed":"7am-3pm","thu":"7am-3pm","fri":"7am-3pm","sat":"7am-4pm","sun":"7am-4pm"}', ARRAY['tacos','mexican','breakfast','vegan-friendly','gluten-free-options','fast-casual'], true, 'vegan_friendly', 1, 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600', false),
+
+('Bouldin Creek Cafe', 'bouldin-creek-cafe-austin', 'restaurant', 'Veggie-forward neighborhood cafe with an extensive vegan menu, beloved for hearty breakfast plates, inventive sandwiches, and a laid-back South Austin vibe.', '1900 S 1st St', 'Austin', 'TX', 30.2482, -97.7589, '(512) 416-1601', 'https://www.bouldincreekcafe.com', '{"mon":"8am-10pm","tue":"8am-10pm","wed":"8am-10pm","thu":"8am-10pm","fri":"8am-10pm","sat":"8am-10pm","sun":"8am-10pm"}', ARRAY['breakfast','brunch','sandwiches','coffee','dog-friendly','outdoor-seating'], true, 'vegan_friendly', 2, 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600', false),
+
+-- Chicago IL - Restaurants
+('Chicago Diner', 'chicago-diner', 'restaurant', 'Chicago''s iconic meat-free diner since 1983. Comfort food classics reimagined as fully vegan dishes — Reuben sandwiches, milkshakes, and all.', '3411 N Halsted St', 'Chicago', 'IL', 41.9422, -87.6490, '(773) 935-6696', 'https://www.veggiediner.com', '{"mon":"11am-10pm","tue":"11am-10pm","wed":"11am-10pm","thu":"11am-10pm","fri":"11am-11pm","sat":"10am-11pm","sun":"10am-10pm"}', ARRAY['comfort-food','milkshakes','diner','gluten-free-options','breakfast','brunch'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=600', true),
+
+('Amitabul', 'amitabul-chicago', 'restaurant', 'Serene Korean vegan restaurant serving medicinal, macrobiotic-inspired dishes rooted in Buddhist temple cuisine. A truly unique Chicago gem.', '6207 N Milwaukee Ave', 'Chicago', 'IL', 41.9987, -87.7728, '(773) 775-4600', null, '{"tue":"11:30am-9pm","wed":"11:30am-9pm","thu":"11:30am-9pm","fri":"11:30am-9pm","sat":"11:30am-9pm","sun":"11:30am-9pm"}', ARRAY['korean','macrobiotic','buddhist','healing','soy-free','gluten-free-options'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600', false),
+
+('Kitchen 17', 'kitchen-17-chicago', 'restaurant', 'Chicago''s beloved all-vegan pizza spot. Creative pies with house-made cashew cheese, loaded with seasonal vegetables and bold sauces.', '2258 W Chicago Ave', 'Chicago', 'IL', 41.8952, -87.6860, '(773) 697-4085', 'https://www.kitchen17chicago.com', '{"mon":"closed","tue":"4pm-9pm","wed":"4pm-9pm","thu":"4pm-9pm","fri":"4pm-10pm","sat":"noon-10pm","sun":"noon-9pm"}', ARRAY['pizza','italian','cashew-cheese','delivery','takeout'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', true),
+
+('Handlebar', 'handlebar-chicago', 'restaurant', 'Cyclist-themed bar and kitchen with an extensive vegan-friendly menu. Great burgers, wings, and bar bites in a fun Logan Square atmosphere.', '2311 W North Ave', 'Chicago', 'IL', 41.9103, -87.6870, '(773) 384-9546', 'https://www.handlebar-chicago.com', '{"mon":"11am-2am","tue":"11am-2am","wed":"11am-2am","thu":"11am-2am","fri":"11am-3am","sat":"11am-3am","sun":"11am-2am"}', ARRAY['bar','burgers','sports-bar','outdoor-seating','late-night','beer'], true, 'vegan_friendly', 2, 'https://images.unsplash.com/photo-1544025162-d76538b2a681?w=600', false),
+
+-- Los Angeles CA - Restaurants
+('Gracias Madre', 'gracias-madre-la', 'restaurant', 'Upscale plant-based Mexican restaurant serving organic dishes rooted in traditional Mexican flavors. Stunning design, craft cocktails, and a beautiful patio.', '8905 Melrose Ave', 'Los Angeles', 'CA', 34.0836, -118.3820, '(323) 978-2170', 'https://www.graciasmadreweho.com', '{"mon":"5pm-11pm","tue":"5pm-11pm","wed":"5pm-11pm","thu":"5pm-11pm","fri":"5pm-midnight","sat":"10am-midnight","sun":"10am-11pm"}', ARRAY['mexican','upscale','cocktails','brunch','organic','outdoor-seating'], true, 'fully_vegan', 3, 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600', true),
+
+('Cafe Gratitude', 'cafe-gratitude-la', 'restaurant', 'Holistic, organic vegan restaurant with a menu of whole-food dishes and affirmation-named plates. Multiple LA locations with a devoted following.', '639 N Larchmont Blvd', 'Los Angeles', 'CA', 34.0793, -118.3233, '(323) 580-6383', 'https://www.cafegratitude.com', '{"mon":"9am-10pm","tue":"9am-10pm","wed":"9am-10pm","thu":"9am-10pm","fri":"9am-10pm","sat":"9am-10pm","sun":"9am-10pm"}', ARRAY['organic','raw','gluten-free-options','soy-free','whole-food','juice'], true, 'fully_vegan', 3, 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600', true),
+
+('Crossroads Kitchen', 'crossroads-kitchen-la', 'restaurant', 'Celebrity chef Tal Ronnen''s flagship plant-based Mediterranean restaurant. Sophisticated, Italian-inspired vegan cuisine in a warm, elegant setting.', '8284 Melrose Ave', 'Los Angeles', 'CA', 34.0840, -118.3667, '(323) 782-9245', 'https://www.crossroadskitchen.com', '{"mon":"5pm-10pm","tue":"5pm-10pm","wed":"5pm-10pm","thu":"5pm-10pm","fri":"5pm-11pm","sat":"10am-11pm","sun":"10am-10pm"}', ARRAY['mediterranean','italian','upscale','pasta','wine','brunch'], true, 'fully_vegan', 4, 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600', true),
+
+('Doomie''s Home Cookin', 'doomies-home-cookin-la', 'restaurant', 'All-vegan American comfort food restaurant known for epic cheat meals done plant-based. Mac and cheese, fried chicken, and loaded desserts.', '1253 N Vine St', 'Los Angeles', 'CA', 34.1009, -118.3267, '(323) 380-0106', 'https://www.doomies.com', '{"mon":"noon-10pm","tue":"noon-10pm","wed":"noon-10pm","thu":"noon-10pm","fri":"noon-11pm","sat":"noon-11pm","sun":"noon-10pm"}', ARRAY['comfort-food','mac-cheese','fried-chicken','desserts','delivery'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3df1?w=600', false),
+
+-- Beauty listings (Pro-gated at launch)
+('Biossance', 'biossance-beauty', 'beauty', 'Clean, sustainable skincare powered by sugarcane-derived squalane. 100% vegan, cruelty-free, and reef-safe formulations that outperform conventional alternatives.', '100 Pilot Dr', 'Los Angeles', 'CA', 34.0522, -118.2437, '(800) 123-4567', 'https://www.biossance.com', null, ARRAY['skincare','sustainable','squalane','cruelty-free','reef-safe','clean-beauty'], true, 'fully_vegan', 3, 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600', true),
+
+('Meow Meow Tweet', 'meow-meow-tweet', 'beauty', 'Artisan, 100% vegan and organic skincare and body care from Brooklyn. Zero-waste packaging, handmade formulas, and simple effective ingredients.', '1427 Johnson Ave', 'Chicago', 'IL', 41.9089, -87.6786, null, 'https://www.meowmeowtweet.com', null, ARRAY['organic','zero-waste','artisan','body-care','deodorant','face-care'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600', false),
+
+-- Clothing listings (Pro-gated)
+('WAMA Underwear', 'wama-underwear', 'clothing', 'Premium hemp-based underwear that''s sustainably grown, naturally antimicrobial, and fully vegan. Comfortable basics with a minimal environmental footprint.', '500 West Ave', 'Austin', 'TX', 30.2672, -97.7486, null, 'https://www.wamaunderwear.com', null, ARRAY['hemp','sustainable','basics','underwear','eco-friendly'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600', false),
+
+('Matt & Nat', 'matt-and-nat', 'clothing', 'Vegan leather bags and accessories crafted from recycled plastic bottles and other sustainable materials. Stylish, ethical, and durable.', '3500 N Clark St', 'Chicago', 'IL', 41.9477, -87.6541, null, 'https://www.mattandnat.com', null, ARRAY['bags','accessories','vegan-leather','recycled','sustainable','fashion'], true, 'fully_vegan', 3, 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600', true),
+
+-- Grocery listings (Pro-gated)
+('Erewhon', 'erewhon-la', 'grocery', 'Legendary organic grocery and tonic bar with an unparalleled selection of plant-based products, supplements, and fresh prepared foods. The gold standard of health food retail.', '585 Venice Blvd', 'Los Angeles', 'CA', 33.9944, -118.4600, '(310) 966-4343', 'https://www.erewhonmarket.com', '{"mon":"7am-10pm","tue":"7am-10pm","wed":"7am-10pm","thu":"7am-10pm","fri":"7am-10pm","sat":"7am-10pm","sun":"7am-10pm"}', ARRAY['organic','supplements','prepared-foods','tonic-bar','premium','natural'], true, 'vegan_friendly', 4, 'https://images.unsplash.com/photo-1506617564039-2f3b650b7010?w=600', true),
+
+('Whole Foods Market', 'whole-foods-chicago-lakeview', 'grocery', 'Extensive vegan and plant-based section with a dedicated prepared foods bar, local produce, and an impressive natural health product selection.', '3628 N Halsted St', 'Chicago', 'IL', 41.9459, -87.6489, '(773) 244-3500', 'https://www.wholefoodsmarket.com', '{"mon":"7am-10pm","tue":"7am-10pm","wed":"7am-10pm","thu":"7am-10pm","fri":"7am-10pm","sat":"7am-10pm","sun":"7am-10pm"}', ARRAY['organic','prepared-foods','supplements','natural','national-chain'], true, 'vegan_friendly', 3, 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600', false),
+
+-- More restaurants
+('The Beer Plant', 'beer-plant-austin', 'restaurant', 'Craft beer bar with a fully vegan kitchen. Think loaded nachos, smoked brisket tacos (made from mushrooms), and buffalo cauliflower bites with an impressive tap list.', '3110 Windsor Rd', 'Austin', 'TX', 30.2941, -97.7586, '(512) 368-5555', 'https://www.thebeerplant.com', '{"mon":"3pm-midnight","tue":"3pm-midnight","wed":"3pm-midnight","thu":"3pm-midnight","fri":"noon-2am","sat":"noon-2am","sun":"noon-midnight"}', ARRAY['craft-beer','bar','nachos','sports-bar','outdoor-seating','late-night'], true, 'fully_vegan', 2, 'https://images.unsplash.com/photo-1535587908834-f2f1eba22e3e?w=600', false),
+
+('MF Sushi (Vegan Omakase)', 'mf-sushi-chicago', 'restaurant', 'Innovative vegan omakase experience elevating traditional Japanese techniques with seasonal plant-based ingredients. A unique fine dining journey.', '1721 W Division St', 'Chicago', 'IL', 41.9030, -87.6691, '(312) 888-9999', null, '{"mon":"closed","tue":"closed","wed":"5pm-10pm","thu":"5pm-10pm","fri":"5pm-11pm","sat":"5pm-11pm","sun":"5pm-9pm"}', ARRAY['japanese','omakase','sushi','fine-dining','seasonal','gluten-free-options'], true, 'fully_vegan', 4, 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600', false),
+
+('Real Food Daily', 'real-food-daily-la', 'restaurant', 'Pioneer of Los Angeles organic vegan dining since 1993. Classic macrobiotic and whole-food plant-based dishes with a rotating seasonal menu.', '414 N La Cienega Blvd', 'Los Angeles', 'CA', 34.0761, -118.3773, '(310) 289-9910', 'https://www.realfood.com', '{"mon":"11:30am-9:30pm","tue":"11:30am-9:30pm","wed":"11:30am-9:30pm","thu":"11:30am-9:30pm","fri":"11:30am-10pm","sat":"10am-10pm","sun":"10am-9:30pm"}', ARRAY['macrobiotic','organic','whole-food','brunch','gluten-free-options','soy-free'], true, 'fully_vegan', 3, 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600', false);
+
+-- Deals
+insert into public.deals (listing_id, title, description, promo_code, expires_at, pro_only)
+select id, '15% Off Your First Order', 'Show your VeganHub Pro badge at checkout or enter the code online for 15% off your first order.', 'VHPRO15', now() + interval '90 days', true
+from public.listings where slug = 'arlos-austin';
+
+insert into public.deals (listing_id, title, description, promo_code, expires_at, pro_only)
+select id, 'Free Dessert with Any Entree', 'Pro members get a complimentary dessert of their choice with any entree order. Dine-in only.', 'VHPRODESSERT', now() + interval '60 days', true
+from public.listings where slug = 'chicago-diner';
+
+insert into public.deals (listing_id, title, description, promo_code, expires_at, pro_only)
+select id, '20% Off Full Skincare Sets', 'Pro members receive 20% off any full skincare set purchase online. Valid for 90 days.', 'VHPROSKIN20', now() + interval '90 days', true
+from public.listings where slug = 'biossance-beauty';
+
+insert into public.deals (listing_id, title, description, promo_code, expires_at, pro_only)
+select id, 'Happy Hour All Day for Pro Members', 'Pro badge holders get happy hour pricing (50% off select drinks) all day, every day.', 'VHPROHAPPY', now() + interval '30 days', true
+from public.listings where slug = 'beer-plant-austin';
+
+insert into public.deals (listing_id, title, description, promo_code, expires_at, pro_only)
+select id, 'Free Appetizer on Your Birthday Month', 'Pro members receive a complimentary appetizer during their birthday month. Show badge to redeem.', 'VHPROBDAY', now() + interval '365 days', true
+from public.listings where slug = 'gracias-madre-la';

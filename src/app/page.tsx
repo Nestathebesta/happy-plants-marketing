@@ -1,796 +1,167 @@
-import Link from "next/link";
-import { CategoryCard } from "@/components/CategoryCard";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
+import Link from 'next/link'
+import { createClient } from '@/lib/supabase/server'
+import { ListingCard } from '@/components/listings/ListingCard'
+import type { Listing } from '@/types'
+import { Search, ArrowRight, Star, Shield, Zap } from 'lucide-react'
+import { SearchBar } from '@/components/listings/SearchBar'
+
+async function getFeaturedListings(): Promise<Listing[]> {
+  const supabase = await createClient()
+  const { data } = await supabase
+    .from('listings')
+    .select('*')
+    .eq('is_featured', true)
+    .eq('category', 'restaurant')
+    .limit(6)
+  return (data as Listing[]) || []
+}
 
 const CATEGORIES = [
-  {
-    label: "Restaurants",
-    tag: "Food & Dining",
-    desc: "Find verified vegan restaurants near you. Filter by cuisine, rating, or price — every listing is vetted.",
-    icon: "🌱",
-    href: "/restaurants",
-  },
-  {
-    label: "Beauty",
-    tag: "Cruelty-Free",
-    desc: "Shop certified cruelty-free and vegan skincare, makeup, and personal care from brands that actually qualify.",
-    icon: "🌸",
-    href: "/beauty",
-  },
-  {
-    label: "Clothing",
-    tag: "Sustainable Fashion",
-    desc: "Discover ethical and vegan clothing brands — no wool, no leather, no compromise on style.",
-    icon: "🧵",
-    href: "/clothing",
-  },
-  {
-    label: "Grocery",
-    tag: "Coming Soon",
-    desc: "Plant-based pantry staples, snacks, and supplements from brands you can trust.",
-    icon: "🥦",
-    href: "/grocery",
-    comingSoon: true,
-  },
-];
-
-const PROOF_ITEMS = [
-  { stat: "3.1M", label: "displaced users from abillion's shutdown — looking for a new home" },
-  { stat: "60%", label: "of US households bought plant-based foods in 2025" },
-  { stat: "260K+", label: "restaurant listings on HappyCow — none with commerce capability" },
-  { stat: "1", label: "verified multi-category vegan marketplace with transactions. This one." },
-];
+  { href: '/explore?category=restaurant', label: 'Restaurants', emoji: '🥗', desc: 'Plant-based dining' },
+  { href: '/explore?category=beauty', label: 'Beauty', emoji: '✨', desc: 'Cruelty-free care', pro: true },
+  { href: '/explore?category=clothing', label: 'Clothing', emoji: '👗', desc: 'Vegan fashion', pro: true },
+  { href: '/explore?category=grocery', label: 'Grocery', emoji: '🛒', desc: 'Plant-based staples', pro: true },
+  { href: '/explore?category=lifestyle', label: 'Lifestyle', emoji: '🌿', desc: 'Live vegan values', pro: true },
+]
 
 const HOW_IT_WORKS = [
-  {
-    n: "01",
-    title: "Search your category",
-    desc: "Restaurants, beauty, clothing, grocery — all in one search, not four different apps.",
-  },
-  {
-    n: "02",
-    title: "Every listing is verified",
-    desc: "We credential every business before they appear. No self-reported greenwashing.",
-  },
-  {
-    n: "03",
-    title: "Order, book, or buy",
-    desc: "Discovery leads directly to action. Order food, reserve a table, or checkout on-platform.",
-  },
-];
+  { icon: Search, title: 'Discover', desc: 'Search our vetted directory of vegan and vegan-friendly businesses near you.' },
+  { icon: Shield, title: 'Vet & Verify', desc: 'Every listing is tagged with certification level so you know exactly what you\'re getting.' },
+  { icon: Star, title: 'Save & Review', desc: 'Bookmark your favorites, write reviews, and earn exclusive Pro member deals.' },
+  { icon: Zap, title: 'Order & Book', desc: 'Seamlessly order food or reserve a table directly through the app (Pro).' },
+]
 
-export default function Home() {
+export default async function HomePage() {
+  const featuredListings = await getFeaturedListings()
+
   return (
-    <>
-      <Nav />
-
-      {/* ── Hero ────────────────────────────────────────────────────────── */}
-      <section
-        style={{
-          maxWidth: 1160,
-          margin: "0 auto",
-          padding: "96px 24px 80px",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 64,
-          alignItems: "center",
-        }}
-      >
-        <div>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.6875rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--color-accent)",
-              backgroundColor: "var(--color-accent-soft)",
-              padding: "4px 12px",
-              borderRadius: "100px",
-              marginBottom: 28,
-            }}
-          >
-            Now in early access
-          </span>
-
-          <h1
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(2.5rem, 5vw, 3.75rem)",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-              color: "var(--color-fg)",
-              margin: "0 0 24px",
-            }}
-          >
-            The only place to find,{" "}
-            <em style={{ fontStyle: "italic", color: "var(--color-accent)" }}>trust</em>, and buy
-            from the entire vegan world.
-          </h1>
-
-          <p
-            style={{
-              fontSize: "1.0625rem",
-              color: "var(--color-muted)",
-              lineHeight: 1.65,
-              maxWidth: 480,
-              margin: "0 0 40px",
-            }}
-          >
-            Happy Plants is the verified vegan marketplace — restaurants, beauty, clothing, and
-            grocery in one app. Every listing credentialed. No greenwashing.
-          </p>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-            <Link
-              href="/join"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                backgroundColor: "var(--color-accent)",
-                color: "#fff",
-                fontSize: "0.9375rem",
-                fontWeight: 500,
-                padding: "13px 28px",
-                borderRadius: "var(--radius)",
-                textDecoration: "none",
-                transition: "opacity 0.15s",
-              }}
-            >
-              Get early access
-            </Link>
-            <Link
-              href="/restaurants"
-              style={{
-                fontSize: "0.9rem",
-                color: "var(--color-muted)",
-                textDecoration: "none",
-                display: "flex",
-                alignItems: "center",
-                gap: 4,
-              }}
-            >
-              Browse restaurants →
-            </Link>
-          </div>
-
-          <p
-            style={{
-              marginTop: 24,
-              fontSize: "0.8125rem",
-              color: "var(--color-muted)",
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.02em",
-            }}
-          >
-            Free for consumers. Launching in Austin, Chicago & LA.
-          </p>
+    <div>
+      {/* Hero */}
+      <section className="relative bg-gradient-to-br from-brand-700 via-brand-600 to-teal-600 text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-teal-300 rounded-full blur-3xl" />
         </div>
-
-        {/* Hero visual */}
-        <div
-          style={{
-            position: "relative",
-            height: 480,
-            backgroundColor: "var(--color-accent-soft)",
-            borderRadius: 16,
-            overflow: "hidden",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
-        >
-          {/* Abstract botanical accent */}
-          <svg
-            viewBox="0 0 480 480"
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.18 }}
-            aria-hidden
-          >
-            <circle cx="240" cy="240" r="200" fill="#7B5CF0" />
-            <circle cx="380" cy="100" r="120" fill="#7B5CF0" />
-            <circle cx="80" cy="380" r="100" fill="#7B5CF0" />
-          </svg>
-
-          {/* Mock search card */}
-          <div
-            style={{
-              position: "relative",
-              width: "85%",
-              marginBottom: 40,
-              backgroundColor: "#fff",
-              borderRadius: 12,
-              padding: "20px 22px",
-              boxShadow: "0 8px 40px rgba(123,92,240,0.12), 0 1px 4px rgba(26,25,22,0.06)",
-            }}
-          >
-            <p
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.6875rem",
-                color: "var(--color-accent)",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                marginBottom: 12,
-              }}
-            >
-              Verified listing
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+              🌱 The Premier Vegan Discovery Platform
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+              Find vegan businesses
+              <span className="block text-brand-200">you&apos;ll love.</span>
+            </h1>
+            <p className="text-lg text-brand-100 mb-8 leading-relaxed">
+              Discover restaurants, beauty brands, clothing, and more — all vetted and certified vegan. Your values-aligned discovery platform.
             </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 14 }}>
-              <div
-                style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: 8,
-                  backgroundColor: "var(--color-accent-soft)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "1.5rem",
-                }}
-              >
-                🌱
-              </div>
-              <div>
-                <p style={{ fontSize: "0.9375rem", fontWeight: 500, margin: 0 }}>
-                  The Green Table
-                </p>
-                <p style={{ fontSize: "0.8125rem", color: "var(--color-muted)", margin: "2px 0 0" }}>
-                  Austin, TX · Plant-Based American
-                </p>
-              </div>
-              <span
-                style={{
-                  marginLeft: "auto",
-                  backgroundColor: "var(--color-accent-soft)",
-                  color: "var(--color-accent)",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.6875rem",
-                  padding: "3px 8px",
-                  borderRadius: 4,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                ✓ Verified
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <span
-                style={{
-                  fontSize: "0.75rem",
-                  backgroundColor: "var(--color-surface)",
-                  color: "var(--color-muted)",
-                  padding: "4px 10px",
-                  borderRadius: 4,
-                }}
-              >
-                Order now
-              </span>
-              <span
-                style={{
-                  fontSize: "0.75rem",
-                  backgroundColor: "var(--color-surface)",
-                  color: "var(--color-muted)",
-                  padding: "4px 10px",
-                  borderRadius: 4,
-                }}
-              >
-                Reserve a table
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Social proof bar ─────────────────────────────────────────────── */}
-      <section
-        style={{
-          borderTop: "1px solid var(--color-border)",
-          borderBottom: "1px solid var(--color-border)",
-          backgroundColor: "var(--color-surface)",
-          padding: "40px 24px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1160,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: 32,
-          }}
-        >
-          {PROOF_ITEMS.map(({ stat, label }) => (
-            <div key={stat}>
-              <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "2.25rem",
-                  color: "var(--color-accent)",
-                  margin: "0 0 6px",
-                  lineHeight: 1,
-                }}
-              >
-                {stat}
-              </p>
-              <p
-                style={{
-                  fontSize: "0.8125rem",
-                  color: "var(--color-muted)",
-                  lineHeight: 1.55,
-                  margin: 0,
-                }}
-              >
-                {label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Categories ───────────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1160, margin: "0 auto", padding: "96px 24px" }}>
-        <div style={{ marginBottom: 56 }}>
-          <p
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.6875rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--color-muted)",
-              marginBottom: 16,
-            }}
-          >
-            Every category. One app.
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-              fontWeight: 400,
-              letterSpacing: "-0.015em",
-              lineHeight: 1.2,
-              color: "var(--color-fg)",
-              maxWidth: 600,
-              margin: 0,
-            }}
-          >
-            Stop searching across 10 apps.{" "}
-            <em style={{ fontStyle: "italic" }}>Start here.</em>
-          </h2>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-            gap: 20,
-          }}
-        >
-          {CATEGORIES.map((cat) => (
-            <CategoryCard key={cat.label} {...cat} />
-          ))}
-        </div>
-      </section>
-
-      {/* ── How it works ─────────────────────────────────────────────────── */}
-      <section
-        style={{
-          backgroundColor: "var(--color-fg)",
-          padding: "96px 24px",
-        }}
-      >
-        <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-          <p
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.6875rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "rgba(252,251,247,0.4)",
-              marginBottom: 16,
-            }}
-          >
-            How it works
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-              fontWeight: 400,
-              color: "#FCFBF7",
-              marginBottom: 64,
-              letterSpacing: "-0.015em",
-              lineHeight: 1.2,
-              maxWidth: 480,
-            }}
-          >
-            Discovery that actually leads somewhere.
-          </h2>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: 40,
-            }}
-          >
-            {HOW_IT_WORKS.map((step) => (
-              <div key={step.n} style={{ borderTop: "1px solid rgba(252,251,247,0.12)", paddingTop: 24 }}>
-                <p
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.6875rem",
-                    color: "var(--color-accent)",
-                    letterSpacing: "0.08em",
-                    marginBottom: 16,
-                  }}
-                >
-                  {step.n}
-                </p>
-                <p
-                  style={{
-                    fontSize: "1.0625rem",
-                    fontWeight: 500,
-                    color: "#FCFBF7",
-                    marginBottom: 10,
-                  }}
-                >
-                  {step.title}
-                </p>
-                <p
-                  style={{
-                    fontSize: "0.875rem",
-                    color: "rgba(252,251,247,0.55)",
-                    lineHeight: 1.65,
-                    margin: 0,
-                  }}
-                >
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Positioning / Why now ─────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1160, margin: "0 auto", padding: "96px 24px" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 80,
-            alignItems: "start",
-          }}
-        >
-          <div>
-            <p
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.6875rem",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--color-muted)",
-                marginBottom: 16,
-              }}
-            >
-              Why now
-            </p>
-            <h2
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                fontWeight: 400,
-                letterSpacing: "-0.015em",
-                lineHeight: 1.2,
-                color: "var(--color-fg)",
-                margin: "0 0 28px",
-              }}
-            >
-              The vegan discovery space just lost its main player. The timing has never been better.
-            </h2>
-            <p
-              style={{
-                fontSize: "0.9375rem",
-                color: "var(--color-muted)",
-                lineHeight: 1.7,
-                maxWidth: 480,
-              }}
-            >
-              abillion — the leading multi-category vegan platform — shut down in March 2026,
-              leaving 3.1 million active users with nowhere to go. HappyCow is mid-reboot after a
-              new acquisition with uncertain direction. Happy Plants is building the platform these
-              users have been waiting for.
+            <SearchBar />
+            <p className="mt-4 text-sm text-brand-200">
+              Explore Austin, Chicago, Los Angeles and more cities
             </p>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {[
-              {
-                label: "Verified listings",
-                desc: "Every business is credentialed before it goes live. Not self-reported.",
-              },
-              {
-                label: "Multi-category from day one",
-                desc: "Food, beauty, clothing — not just restaurants with a vegan filter tacked on.",
-              },
-              {
-                label: "Built to transact",
-                desc: "Order, book, or buy directly in the app. Discovery converts.",
-              },
-              {
-                label: "No greenwashing",
-                desc: "Transparent standards for what qualifies. Displayed openly on every listing.",
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                style={{
-                  border: "1px solid var(--color-border)",
-                  borderRadius: "var(--radius)",
-                  padding: "20px 22px",
-                  backgroundColor: "#fff",
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: "0.9375rem",
-                    fontWeight: 500,
-                    color: "var(--color-fg)",
-                    margin: "0 0 4px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "50%",
-                      backgroundColor: "var(--color-accent)",
-                      flexShrink: 0,
-                      display: "inline-block",
-                    }}
-                  />
-                  {item.label}
-                </p>
-                <p
-                  style={{
-                    fontSize: "0.8125rem",
-                    color: "var(--color-muted)",
-                    lineHeight: 1.6,
-                    margin: 0,
-                    paddingLeft: 16,
-                  }}
-                >
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* ── For Businesses ───────────────────────────────────────────────── */}
-      <section
-        style={{
-          backgroundColor: "var(--color-surface)",
-          borderTop: "1px solid var(--color-border)",
-          borderBottom: "1px solid var(--color-border)",
-          padding: "80px 24px",
-        }}
-      >
-        <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 80,
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <p
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--color-muted)",
-                  marginBottom: 16,
-                }}
-              >
-                For businesses
-              </p>
-              <h2
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-                  fontWeight: 400,
-                  letterSpacing: "-0.015em",
-                  lineHeight: 1.25,
-                  color: "var(--color-fg)",
-                  margin: "0 0 20px",
-                }}
-              >
-                Reach customers who are already looking for exactly what you sell.
-              </h2>
-              <p
-                style={{
-                  fontSize: "0.9375rem",
-                  color: "var(--color-muted)",
-                  lineHeight: 1.65,
-                  maxWidth: 440,
-                  margin: "0 0 36px",
-                }}
-              >
-                Happy Plants connects verified vegan businesses — restaurants, beauty brands, and
-                sustainable clothing makers — with a high-intent audience that doesn&apos;t need to
-                be convinced. Claim your listing for free.
-              </p>
+      {/* Categories */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Explore by Category</h2>
+            <p className="text-gray-500">Find exactly what you&apos;re looking for across all vegan categories</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {CATEGORIES.map((cat) => (
               <Link
-                href="/business"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  backgroundColor: "var(--color-accent)",
-                  color: "#fff",
-                  fontSize: "0.9375rem",
-                  fontWeight: 500,
-                  padding: "13px 28px",
-                  borderRadius: "var(--radius)",
-                  textDecoration: "none",
-                }}
+                key={cat.href}
+                href={cat.href}
+                className="flex flex-col items-center gap-3 p-5 rounded-2xl border border-gray-100 hover:border-brand-300 hover:bg-brand-50 transition-all group"
               >
-                Claim your free listing →
-              </Link>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {[
-                { icon: "📍", title: "Free listing", desc: "Get on the platform at no cost. Upgrade to featured placement when you want more visibility." },
-                { icon: "✅", title: "Verified badge", desc: "Display your vegan credentials transparently. Build consumer trust before they click." },
-                { icon: "💳", title: "In-platform orders", desc: "Accept reservations and orders directly through Happy Plants. No redirect to third parties." },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  style={{
-                    display: "flex",
-                    gap: 16,
-                    backgroundColor: "#fff",
-                    border: "1px solid var(--color-border)",
-                    borderRadius: "var(--radius)",
-                    padding: "18px 20px",
-                  }}
-                >
-                  <span style={{ fontSize: "1.25rem", flexShrink: 0 }}>{item.icon}</span>
-                  <div>
-                    <p style={{ fontSize: "0.9rem", fontWeight: 500, margin: "0 0 4px" }}>{item.title}</p>
-                    <p style={{ fontSize: "0.8125rem", color: "var(--color-muted)", lineHeight: 1.55, margin: 0 }}>{item.desc}</p>
-                  </div>
+                <span className="text-4xl group-hover:scale-110 transition-transform">{cat.emoji}</span>
+                <div className="text-center">
+                  <div className="font-semibold text-gray-900 text-sm">{cat.label}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{cat.desc}</div>
+                  {cat.pro && (
+                    <div className="mt-1 text-xs bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full font-medium">
+                      Pro
+                    </div>
+                  )}
                 </div>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 1160, margin: "0 auto", padding: "96px 24px 112px" }}>
-        <div
-          style={{
-            backgroundColor: "var(--color-accent-soft)",
-            border: "1px solid rgba(123,92,240,0.18)",
-            borderRadius: 16,
-            padding: "72px 48px",
-            textAlign: "center",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.6875rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--color-accent)",
-              marginBottom: 16,
-            }}
-          >
-            Early access · Free for consumers
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              lineHeight: 1.15,
-              color: "var(--color-fg)",
-              margin: "0 0 20px",
-            }}
-          >
-            Make plant-based living{" "}
-            <em style={{ fontStyle: "italic", color: "var(--color-accent)" }}>effortless.</em>
-          </h2>
-          <p
-            style={{
-              fontSize: "1rem",
-              color: "var(--color-muted)",
-              lineHeight: 1.65,
-              maxWidth: 480,
-              margin: "0 auto 40px",
-            }}
-          >
-            Join the waitlist. Be the first to access verified vegan restaurants, beauty,
-            and clothing in your city when we launch.
-          </p>
-
-          <form
-            style={{
-              display: "flex",
-              gap: 10,
-              maxWidth: 420,
-              margin: "0 auto",
-              flexWrap: "wrap",
-              justifyContent: "center",
-            }}
-          >
-            <input
-              type="email"
-              placeholder="your@email.com"
-              style={{
-                flex: 1,
-                minWidth: 220,
-                padding: "11px 16px",
-                fontSize: "0.9375rem",
-                border: "1px solid rgba(123,92,240,0.28)",
-                borderRadius: "var(--radius)",
-                backgroundColor: "#fff",
-                color: "var(--color-fg)",
-                outline: "none",
-              }}
-            />
-            <button
-              type="submit"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                backgroundColor: "var(--color-accent)",
-                color: "#fff",
-                fontSize: "0.9375rem",
-                fontWeight: 500,
-                padding: "11px 24px",
-                borderRadius: "var(--radius)",
-                border: "none",
-                cursor: "pointer",
-              }}
-            >
-              Join waitlist
-            </button>
-          </form>
-
-          <p
-            style={{
-              marginTop: 16,
-              fontSize: "0.75rem",
-              color: "var(--color-muted)",
-              fontFamily: "var(--font-mono)",
-            }}
-          >
-            Launching in Austin · Chicago · Los Angeles
-          </p>
+      {/* Featured Listings */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-1">Featured Restaurants</h2>
+              <p className="text-gray-500">Top-rated vegan spots across our launch cities</p>
+            </div>
+            <Link href="/explore" className="btn-secondary text-sm flex items-center gap-1.5">
+              View all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredListings.map((listing) => (
+              <ListingCard key={listing.id} listing={listing} />
+            ))}
+            {featuredListings.length === 0 && (
+              <div className="col-span-3 text-center py-12 text-gray-400">
+                <p>Featured listings loading — check back soon!</p>
+                <Link href="/explore" className="mt-4 btn-primary inline-flex">Browse all listings</Link>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <Footer />
-    </>
-  );
+      {/* How It Works */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">How VeganHub Works</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              From discovery to dining — we make your vegan journey effortless.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {HOW_IT_WORKS.map((step, i) => (
+              <div key={step.title} className="text-center">
+                <div className="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto mb-4">
+                  <step.icon className="w-7 h-7 text-brand-600" />
+                </div>
+                <div className="text-xs font-bold text-brand-600 uppercase tracking-wider mb-1">Step {i + 1}</div>
+                <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pro CTA */}
+      <section className="py-20 bg-gradient-to-r from-brand-600 to-teal-600 text-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-extrabold mb-4">
+            Ready to go deeper? Upgrade to Pro.
+          </h2>
+          <p className="text-brand-100 text-lg mb-8">
+            Unlock advanced filters, unlimited bookmarks, exclusive deals, beauty & clothing directories, and AI-powered recommendations.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/upgrade" className="bg-white text-brand-700 font-bold px-8 py-3.5 rounded-xl hover:bg-brand-50 transition-colors text-lg">
+              Upgrade from $7.99/mo
+            </Link>
+            <Link href="/pricing" className="border-2 border-white/50 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-lg">
+              Compare plans
+            </Link>
+          </div>
+          <p className="mt-4 text-sm text-brand-200">Cancel anytime. No questions asked.</p>
+        </div>
+      </section>
+    </div>
+  )
 }
